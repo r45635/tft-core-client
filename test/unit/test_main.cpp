@@ -7,6 +7,8 @@ int main() {
         {"websocket", testWs},
         {"zone merge", testZones},
         {"registration", testClient},
+        {"queue merge", testQueue},
+        {"client: queue and grouping", testQueueClient},
     };
     for (auto &s : suites) {
         int before = check::failures;
