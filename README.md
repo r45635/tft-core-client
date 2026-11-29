@@ -75,7 +75,7 @@ small interfaces: `ByteStream`, `UdpSocket` and `Clock` in `include/tftcore/io.h
 ## Building
 
 ```bash
-make test          # unit tests on the host (339 checks)
+make test          # unit tests on the host (345 checks)
 make zones-host    # the command-line example
 ./build/zones-host --seconds 60            # discovers, pairs, prints the zones, the position and the queue
 ```

@@ -143,7 +143,9 @@ Content-Type: application/json
     id asks once more.
 - `play_from_here` `{zone_or_output_id, queue_item_id}` plays the queue from that item on.
 
-Grouping and the queue are not yet checked against a Core by this library: their shapes come
+Checked against a real Core (2026-11-23, read only): the queue's `Subscribed` shape and
+every output's `can_group_with_output_ids`. Not yet checked: the queue's `Changed`,
+`play_from_here`, `group_outputs` and `ungroup_outputs`. Their shapes come
 from Roon Labs' JavaScript client (`node-roon-api-transport`, which sends the requests above),
 Roon Labs' Control4 driver (which applies the queue changes as described) and the Rust port
 `rust-roon-api` (which types every field named here). `examples/zones_host` prints both, read
