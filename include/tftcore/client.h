@@ -115,6 +115,9 @@ class Client {
     Reply groupOutputs(const char *const *outputIds, size_t count);
     // Splits those outputs out of their group, each back to a zone of its own.
     Reply ungroupOutputs(const char *const *outputIds, size_t count);
+    // Moves what one zone plays (its queue, the track and where it is) to another zone, which
+    // plays it on; the first zone stops. Zone or output ids, either way.
+    Reply transferZone(const char *fromZoneOrOutputId, const char *toZoneOrOutputId);
     // Browse and load pass the caller's body through unchanged (hierarchy, multi_session_key
     // and the rest are the caller's business: see docs/PROTOCOL.md section 6).
     Reply browse(const char *jsonBody, JsonDocument &resp, uint32_t timeoutMs = 10000);

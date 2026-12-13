@@ -24,7 +24,7 @@ The protocol has no public specification: what this library implements is writte
 | Pairing | registry info/register, with the token kept by the caller; tells you when a person must enable the extension |
 | Zones | one subscription, merged into a zone list: tracks, state, outputs, volume, which outputs can be grouped, and the position pushed once a second |
 | Queue | the followed zone's queue, subscribed and merged the same way, in one fixed block of the caller's memory; play from any item |
-| Controls | play/pause/next/previous, volume (absolute, relative, step), mute, seek, grouping and ungrouping outputs |
+| Controls | play/pause/next/previous, volume (absolute, relative, step), mute, seek, grouping and ungrouping outputs, moving the music to another zone |
 | Library | browse and load, passed through so the caller owns the hierarchy and its own browse session |
 | Cover art | the URL on the Core's own HTTP port; fetch it with whatever HTTP client you already have |
 

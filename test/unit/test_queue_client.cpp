@@ -366,7 +366,7 @@ void testQueueClient() {
         CHECK_STR(seen.target.c_str(), "z1");
     }
 
-    // Play from here, group and ungroup: the bodies the server expects.
+    // Play from here, group, ungroup and transfer: the bodies the server expects.
     {
         FakeCore core;
         NoUdp udp;
@@ -399,6 +399,21 @@ void testQueueClient() {
         r = c.groupOutputs(ids, 0);
         CHECK(!r.ok);
         CHECK_STR(r.error, "no outputs given");
+        CHECK_INT(core.requests.size(), before);
+
+        r = c.transferZone("z1", "z2");
+        CHECK(r.ok);
+        p = core.last("com.roonlabs.transport:2/transfer_zone");
+        CHECK(p.id >= 0);
+        if (p.id >= 0)
+            CHECK_STR(p.body.c_str(), R"({"from_zone_or_output_id":"z1","to_zone_or_output_id":"z2"})");
+
+        before = core.requests.size();
+        r = c.transferZone("z1", "");
+        CHECK(!r.ok);
+        CHECK_STR(r.error, "no zone given");
+        r = c.transferZone(nullptr, "z2");
+        CHECK(!r.ok);
         CHECK_INT(core.requests.size(), before);
     }
 }

@@ -572,6 +572,19 @@ Client::Reply Client::ungroupOutputs(const char *const *outputIds, size_t count)
     return outputsCall("ungroup_outputs", outputIds, count);
 }
 
+Client::Reply Client::transferZone(const char *fromZoneOrOutputId, const char *toZoneOrOutputId) {
+    Reply rep;
+    if (!fromZoneOrOutputId || !*fromZoneOrOutputId || !toZoneOrOutputId || !*toZoneOrOutputId) {
+        rep.error = "no zone given";
+        return rep;
+    }
+    char method[80], body[256];
+    snprintf(method, sizeof method, "%s/transfer_zone", SVC_TRANSPORT);
+    snprintf(body, sizeof body, "{\"from_zone_or_output_id\":\"%s\",\"to_zone_or_output_id\":\"%s\"}",
+             fromZoneOrOutputId, toZoneOrOutputId);
+    return call(method, body, nullptr, 5000);
+}
+
 Client::Reply Client::outputsCall(const char *what, const char *const *outputIds, size_t count) {
     Reply rep;
     if (!outputIds || !count) {
