@@ -128,8 +128,9 @@ Content-Type: application/json
   group, each back to a zone of its own. Either way the new zones arrive through
   `subscribe_zones`.
 - `transfer_zone` `{from_zone_or_output_id, to_zone_or_output_id}` moves the first zone's
-  queue, track and position to the second, which plays on; the first stops. The destination's
-  own queue is replaced.
+  queue, track and position to the second, which plays on; the first is left paused. The
+  destination's own queue is replaced. Checked against a real Core (2026-12-13, through the
+  TFT Panel): `Success`, the position kept, both zones keep their ids.
 - `subscribe_queue` with `{zone_or_output_id, max_item_count, subscription_key}`.
   - First reply, `Subscribed`: `{items: [QueueItem, ...]}`, the playing track first, at most
     `max_item_count` of them.
@@ -148,7 +149,7 @@ Content-Type: application/json
 
 Checked against a real Core (2026-11-23, read only): the queue's `Subscribed` shape and
 every output's `can_group_with_output_ids`. Not yet checked: the queue's `Changed`,
-`play_from_here`, `group_outputs`, `ungroup_outputs` and `transfer_zone`. Their shapes come
+`play_from_here`, `group_outputs` and `ungroup_outputs`. Their shapes come
 from Roon Labs' JavaScript client (`node-roon-api-transport`, which sends the requests above),
 Roon Labs' Control4 driver (which applies the queue changes as described) and the Rust port
 `rust-roon-api` (which types every field named here). `examples/zones_host` prints both, read
